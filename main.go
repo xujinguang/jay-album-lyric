@@ -2,8 +2,8 @@ package main
 
 import (
 	"fmt"
-	"jay-album-lyric-go/albumId"
-	"jay-album-lyric-go/request"
+	"jay-album-lyric/albumId"
+	"jay-album-lyric/request"
 )
 
 func getUserTips(slice []albumId.Album) (showUserTips string) {

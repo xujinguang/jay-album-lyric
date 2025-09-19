@@ -9,7 +9,8 @@ type Album struct {
 
 // AlbumList export album list
 var AlbumList = []Album{
-	{"1", "18918", "jay"},
+	// 录音室专辑（按时间顺序）
+	{"1", "18918", "Jay"},
 	{"2", "18915", "范特西"},
 	{"3", "18907", "八度空间"},
 	{"4", "18905", "叶惠美"},
