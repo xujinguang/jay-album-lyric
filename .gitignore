@@ -30,30 +30,5 @@ _testmain.go
 img
 
 # 生成的歌词文件和目录
-*.lrc
 jay-album-lyric
 jay-album-lyric.exe
-*.zip
-missing_albums.txt
-
-# 生成的专辑目录
-jay/
-范特西/
-八度空间/
-叶惠美/
-七里香/
-十一月的萧邦/
-依然范特西/
-我很忙/
-魔杰座/
-跨时代/
-惊叹号/
-十二新作/
-哎呦，不错哦/
-周杰伦的床边故事/
-等你下课/
-不爱我就拉倒/
-说好不哭/
-Mojito/
-最伟大的作品/
-即兴曲/

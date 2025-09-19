@@ -1,44 +1,52 @@
 package main
 
 import (
-	"fmt"
-	"jay-album-lyric/albumId"
+	"log"
+	
+	"jay-album-lyric/albumid"
+	"jay-album-lyric/helpers"
 	"jay-album-lyric/request"
 )
 
-func getUserTips(slice []albumId.Album) (showUserTips string) {
-	for _, album := range slice {
-		showUserTips += "[" + album.ID + "] - " + album.AlbumName + "\n"
-	}
-	return
-}
-
-func containsString(slice []albumId.Album, input string) bool {
-	for _, album := range slice {
-		if input == album.ID {
-			return true
-		}
-	}
-	return false
-}
-
 func main() {
-	var input string
-	userTips := getUserTips(albumId.AlbumList)
-	userTips += "Enter a album's id: "
-	fmt.Print(userTips)
-	_, err := fmt.Scanln(&input)
-	if err != nil {
-		fmt.Println(err)
-		return
+	// 初始化日志
+	log.SetFlags(log.LstdFlags | log.Lshortfile)
+	
+	for {
+		// 显示用户提示
+		prompt := helpers.GenerateUserPrompt(albumid.AvailableAlbums)
+		print(prompt)
+		
+		// 获取用户输入
+		userInput, err := helpers.GetUserInput()
+		if err != nil {
+			helpers.ShowError("获取输入失败: " + err.Error())
+			continue
+		}
+		
+		// 验证用户输入
+		if !albumid.IsValidAlbumID(userInput) {
+			helpers.ShowError("无效的专辑ID，请重新输入")
+			continue
+		}
+		
+		// 获取专辑信息
+		selectedAlbum, found := albumid.GetAlbumByID(userInput)
+		if !found {
+			helpers.ShowError("未找到指定的专辑")
+			continue
+		}
+		
+		// 确认选择并开始下载
+		helpers.ConfirmSelection(selectedAlbum)
+		
+		err = request.DownloadAlbumLyrics(selectedAlbum.AlbumID, selectedAlbum.AlbumName)
+		if err != nil {
+			helpers.ShowError("下载失败: " + err.Error())
+			continue
+		}
+		
+		helpers.ShowSuccess("专辑歌词下载完成！")
+		break
 	}
-	if containsString(albumId.AlbumList, input) {
-		album := albumId.GetAlbumID(input)
-		fmt.Println("You select " + album.AlbumName + ", please waiting~")
-		request.HTTPGet(request.AlbumAPI+album.AlbumID, album.AlbumName)
-		fmt.Println("Done!")
-		return
-	}
-	fmt.Println("\nYou should enter a correct album's id")
-	main()
 }
